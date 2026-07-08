@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AI婚纱照定制 · 不用进影楼，也能拥有高级感婚纱照</title>
+<style>
+  /* ============ 全局变量 / 设计系统 ============ */
+  :root{
+    --cream:#FBF6EF;
+    --cream-deep:#F3E9DC;
+    --blush:#F7DCE0;
+    --blush-deep:#F0C6CE;
+    --champagne:#D8B98A;
+    --champagne-deep:#B8925A;
+    --red:#B3283D;
+    --red-deep:#8C1F30;
+    --ink:#3A2E2A;
+    --ink-soft:#7A6A62;
+    --white:#FFFFFF;
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+    --shadow-soft:0 10px 30px rgba(179,40,61,0.08);
+    --shadow-card:0 8px 24px rgba(122,90,70,0.10);
+    --font-display:"Noto Serif SC","Songti SC",serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img, svg{display:block; max-width:100%;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .container{
+    max-width:520px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  section{padding:56px 0 8px;}
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--champagne-deep);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--champagne-deep);
+    display:inline-block;
+  }
+
+  .section-title{
+    font-family:var(--font-display);
+    font-size:26px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:6px;
+    letter-spacing:1px;
+  }
+
+  .section-sub{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:28px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    border:none;
+    border-radius:999px;
+    padding:14px 28px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    font-family:var(--font-body);
+    letter-spacing:0.5px;
+  }
+  .btn:active{transform:scale(0.97);}
+
+  .btn-primary{
+    background:linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color:var(--white);
+    box-shadow:0 10px 24px rgba(179,40,61,0.28);
+  }
+  .btn-primary:hover{box-shadow:0 14px 30px rgba(179,40,61,0.34);}
+
+  .btn-ghost{
+    background:var(--white);
+    color:var(--red-deep);
+    border:1.5px solid var(--blush-deep);
+  }
+
+  .btn-block{width:100%;}
+
+  /* ============ 顶部导航占位（轻量） ============ */
+  .top-bar{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(251,246,239,0.85);
+    border-bottom:1px solid rgba(184,146,90,0.15);
+  }
+  .top-bar-inner{
+    max-width:520px; margin:0 auto;
+    padding:12px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand-mark{
+    font-family:var(--font-display);
+    font-size:16px; font-weight:700; color:var(--red-deep);
+    display:flex; align-items:center; gap:6px;
+  }
+  .brand-mark .ring{
+    width:14px;height:14px;border:2px solid var(--champagne-deep);border-radius:50%;
+  }
+  .top-cta{
+    font-size:12.5px; font-weight:600; color:var(--white);
+    background:var(--red); padding:8px 16px; border-radius:999px;
+  }
+
+  /* ============ Hero 区 ============ */
+  .hero{
+    position:relative;
+    padding:36px 0 48px;
+    background:
+      radial-gradient(120% 80% at 15% 0%, rgba(247,220,224,0.9) 0%, rgba(251,246,239,0) 55%),
+      radial-gradient(100% 70% at 100% 10%, rgba(216,185,138,0.35) 0%, rgba(251,246,239,0) 60%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:50%; top:-40px;
+    width:340px; height:340px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(216,185,138,0.25) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-visual{
+    position:relative;
+    margin:0 auto 26px;
+    width:100%;
+    aspect-ratio:4/5;
+    max-width:340px;
+    border-radius:28px;
+    background:
+      linear-gradient(160deg, var(--blush) 0%, var(--cream-deep) 45%, var(--champagne) 100%);
+    box-shadow:var(--shadow-soft);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .hero-visual .frame-deco{
+    position:absolute; inset:14px;
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:20px;
+  }
+  .hero-visual .placeholder-label{
+    font-size:12px; color:rgba(122,90,70,0.55);
+    letter-spacing:2px;
+    text-align:center;
+  }
+  .hero-visual .placeholder-label span{
+    display:block; font-family:var(--font-display); font-size:15px;
+    color:rgba(140,31,48,0.55); margin-top:6px;
+  }
+
+  .hero-eyebrow{
+    text-align:center;
+    font-size:12px; letter-spacing:3px; color:var(--red-deep);
+    font-weight:600; margin-bottom:10px;
+  }
+  .hero h1{
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:34px;
+    line-height:1.3;
+    color:var(--ink);
+    margin-bottom:12px;
+    letter-spacing:1px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--red);
+    position:relative;
+  }
+  .hero p.sub{
+    text-align:center;
+    font-size:15px;
+    color:var(--ink-soft);
+    margin-bottom:20px;
+  }
+
+  .tag-row{
+    display:flex; flex-wrap:wrap; gap:8px;
+    justify-content:center;
+    margin-bottom:28px;
+  }
+  .tag{
+    font-size:12.5px; font-weight:600;
+    color:var(--red-deep);
+    background:var(--white);
+    border:1px solid var(--blush-deep);
+    padding:7px 14px;
+    border-radius:999px;
+  }
+
+  .hero-btns{
+    display:flex; flex-direction:column; gap:12px;
+  }
+
+  /* ============ 卖点区 ============ */
+  .selling-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .selling-card{
+    background:var(--white);
+    border-radius:var(--radius-md);
+    padding:18px 16px;
+    box-shadow:var(--shadow-card);
+    border:1px solid rgba(216,185,138,0.18);
+  }
+  .selling-card .icon{
+    width:38px; height:38px;
+    border-radius:12px;
+    background:linear-gradient(135deg, var(--blush) 0%, var(--champagne) 100%);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:12px;
+    font-size:18px;
+  }
+  .selling-card h3{
+    font-size:14.5px; font-weight:700; margin-bottom:6px; color:var(--ink);
+  }
+  .selling-card p{
+    font-size:12.5px; color:var(--ink-soft); line-height:1.55;
+  }
+
+  /* ============ 案例展示区 ============ */
+  .case-scroll{
+    display:flex; gap:14px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    margin:0 -20px; padding-left:20px; padding-right:20px;
+    scroll-snap-type:x mandatory;
+  }
+  .case-scroll::-webkit-scrollbar{display:none;}
+  .case-card{
+    flex:0 0 220px;
+    scroll-snap-align:start;
+    background:var(--white);
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+  }
+  .case-img{
+    height:260px;
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(255,255,255,0.85);
+    font-size:12px; letter-spacing:2px;
+  }
+  .case-img.g1{background:linear-gradient(150deg,#F0C6CE,#D8B98A);}
+  .case-img.g2{background:linear-gradient(150deg,#E8B4BC,#8C1F30);}
+  .case-img.g3{background:linear-gradient(150deg,#D8B98A,#B3283D);}
+  .case-img.g4{background:linear-gradient(150deg,#F3E9DC,#B8925A);}
+  .case-img.g5{background:linear-gradient(150deg,#F7DCE0,#7A6A62);}
+  .case-img.g6{background:linear-gradient(150deg,#D8B98A,#3A2E2A);}
+  .case-body{padding:14px 14px 16px;}
+  .case-body h4{font-size:14px; font-weight:700; margin-bottom:4px;}
+  .case-body p{font-size:12px; color:var(--ink-soft);}
+
+  .case-hint{
+    text-align:center; font-size:11.5px; color:var(--ink-soft);
+    margin-top:10px;
+  }
+
+  /* ============ 套餐报价区 ============ */
+  .pkg-grid{
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .pkg-card{
+    position:relative;
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    padding:24px 20px 20px;
+    box-shadow:var(--shadow-card);
+    border:1px solid rgba(216,185,138,0.2);
+  }
+  .pkg-card.featured{
+    border:1.5px solid var(--red);
+    background:linear-gradient(180deg, #FFFDF9 0%, var(--white) 100%);
+    box-shadow:0 14px 34px rgba(179,40,61,0.16);
+  }
+  .pkg-badge{
+    position:absolute; top:-12px; right:20px;
+    background:linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color:var(--white);
+    font-size:11.5px; font-weight:700;
+    padding:5px 14px; border-radius:999px;
+    letter-spacing:1px;
+    box-shadow:0 6px 14px rgba(179,40,61,0.3);
+  }
+  .pkg-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .pkg-name{font-size:17px; font-weight:700; font-family:var(--font-display);}
+  .pkg-price{font-size:22px; font-weight:800; color:var(--red-deep);}
+  .pkg-price small{font-size:12px; font-weight:600; color:var(--ink-soft);}
+  .pkg-list{list-style:none; margin-bottom:18px;}
+  .pkg-list li{
+    font-size:13px; color:var(--ink-soft);
+    padding-left:20px; position:relative; margin-bottom:8px;
+  }
+  .pkg-list li::before{
+    content:"✓";
+    position:absolute; left:0; top:0;
+    color:var(--champagne-deep); font-weight:700;
+  }
+
+  /* ============ 制作流程区 ============ */
+  .timeline{
+    position:relative;
+    padding-left:26px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute; left:9px; top:6px; bottom:6px;
+    width:1.5px;
+    background:linear-gradient(180deg, var(--champagne) 0%, var(--blush-deep) 100%);
+  }
+  .step{
+    position:relative;
+    padding-bottom:26px;
+  }
+  .step:last-child{padding-bottom:0;}
+  .step::before{
+    content:attr(data-num);
+    position:absolute; left:-26px; top:0;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:var(--white);
+    border:1.5px solid var(--red);
+    color:var(--red-deep);
+    font-size:10px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step h4{font-size:14.5px; font-weight:700; margin-bottom:3px;}
+  .step p{font-size:12.5px; color:var(--ink-soft);}
+
+  /* ============ 照片提交要求区 ============ */
+  .checklist-card{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    padding:22px 20px;
+    box-shadow:var(--shadow-card);
+  }
+  .checklist{list-style:none;}
+  .checklist li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:13.5px; color:var(--ink);
+    padding:10px 0;
+    border-bottom:1px dashed rgba(184,146,90,0.25);
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .dot{
+    flex:0 0 20px; height:20px; border-radius:6px;
+    background:linear-gradient(135deg, var(--blush) 0%, var(--champagne) 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--red-deep); font-weight:700;
+  }
+  .checklist-note{
+    margin-top:16px; font-size:12px; color:var(--ink-soft);
+    background:var(--cream-deep); padding:12px 14px; border-radius:var(--radius-sm);
+    line-height:1.6;
+  }
+
+  /* ============ FAQ 区 ============ */
+  .faq-item{
+    background:var(--white);
+    border-radius:var(--radius-md);
+    margin-bottom:10px;
+    box-shadow:var(--shadow-card);
+    overflow:hidden;
+  }
+  .faq-q{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 18px;
+    cursor:pointer;
+    font-size:14px; font-weight:600; color:var(--ink);
+  }
+  .faq-q .arrow{
+    transition:transform .25s ease;
+    color:var(--red-deep);
+    font-size:14px;
+    flex:0 0 auto;
+    margin-left:12px;
+  }
+  .faq-item.open .arrow{transform:rotate(135deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease, padding .3s ease;
+    font-size:13px; color:var(--ink-soft);
+    padding:0 18px;
+    line-height:1.65;
+  }
+  .faq-item.open .faq-a{
+    max-height:220px;
+    padding:0 18px 18px;
+  }
+
+  /* ============ 表单区 ============ */
+  .form-card{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    padding:24px 20px;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(216,185,138,0.2);
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block; font-size:13px; font-weight:700; color:var(--ink);
+    margin-bottom:8px;
+  }
+  .field label .req{color:var(--red); margin-left:2px;}
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field textarea{
+    width:100%;
+    border:1.5px solid rgba(184,146,90,0.3);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    font-size:14px;
+    font-family:var(--font-body);
+    background:var(--cream);
+    color:var(--ink);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(179,40,61,0.1);
+  }
+  .field textarea{resize:vertical; min-height:88px;}
+
+  .choice-group{
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .choice-pill{
+    font-size:12.5px; font-weight:600;
+    padding:9px 15px;
+    border-radius:999px;
+    border:1.5px solid rgba(184,146,90,0.3);
+    background:var(--cream);
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .18s ease;
+    user-select:none;
+  }
+  .choice-pill.active{
+    background:linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    border-color:var(--red);
+    color:var(--white);
+  }
+
+  .form-note{
+    font-size:11.5px; color:var(--ink-soft); margin-top:6px;
+  }
+
+  /* ============ 提交成功 & 订单摘要 ============ */
+  .toast{
+    position:fixed; left:50%; top:24px;
+    transform:translateX(-50%) translateY(-20px);
+    background:var(--ink);
+    color:var(--white);
+    padding:14px 22px;
+    border-radius:999px;
+    font-size:13.5px; font-weight:600;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+    z-index:100;
+    display:flex; align-items:center; gap:8px;
+    white-space:nowrap;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  .toast .check{
+    width:18px; height:18px; border-radius:50%;
+    background:#4CAF6D;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px;
+    flex:0 0 auto;
+  }
+
+  .summary-card{
+    display:none;
+    background:linear-gradient(180deg, #FFFDF9 0%, var(--cream-deep) 100%);
+    border:1.5px dashed var(--champagne-deep);
+    border-radius:var(--radius-lg);
+    padding:20px;
+    margin-top:20px;
+  }
+  .summary-card.show{display:block;}
+  .summary-card h4{
+    font-family:var(--font-display);
+    font-size:15px; margin-bottom:12px; color:var(--red-deep);
+  }
+  .summary-row{
+    display:flex; justify-content:space-between;
+    font-size:13px; padding:6px 0;
+    border-bottom:1px solid rgba(184,146,90,0.2);
+  }
+  .summary-row:last-child{border-bottom:none;}
+  .summary-row .k{color:var(--ink-soft);}
+  .summary-row .v{color:var(--ink); font-weight:600; text-align:right; max-width:60%;}
+
+  /* ============ 底部转化区 ============ */
+  .cta-footer{
+    margin-top:20px;
+    padding:40px 0 60px;
+    text-align:center;
+    background:
+      radial-gradient(120% 100% at 50% 100%, rgba(247,220,224,0.7) 0%, rgba(251,246,239,0) 60%),
+      var(--cream-deep);
+  }
+  .cta-footer h3{
+    font-family:var(--font-display);
+    font-size:22px;
+    margin-bottom:8px;
+    line-height:1.5;
+  }
+  .cta-footer p{
+    font-size:13px; color:var(--ink-soft);
+    margin-bottom:22px;
+    padding:0 10px;
+  }
+  .footer-bottom{
+    text-align:center; padding:24px 0 40px;
+    font-size:11.5px; color:var(--ink-soft);
+  }
+
+  /* ============ 卡片通用间距 ============ */
+  section > .container > .selling-grid,
+  section > .container > .pkg-grid{margin-bottom:8px;}
+
+  /* ============ 桌面端适配 ============ */
+  @media (min-width:640px){
+    .container{max-width:600px;}
+    .hero h1{font-size:40px;}
+    .selling-grid{grid-template-columns:repeat(4,1fr);}
+    .pkg-grid{
+      display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ 顶部导航 ============ -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-mark"><span class="ring"></span>云梦影像 · AI婚纱照</div>
+      <a href="#form" class="top-cta">立即咨询</a>
+    </div>
+  </div>
+
+  <!-- ============ 一、Hero 首屏 ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-visual">
+        <div class="frame-deco"></div>
+        <div class="placeholder-label">主视觉婚纱照位<span>（后续替换实拍案例图）</span></div>
+      </div>
+
+      <div class="hero-eyebrow">AI WEDDING PHOTO · 定制服务</div>
+      <h1>AI婚纱照定制<br><em>不用进影楼</em>，也能拥有高级感婚纱照</h1>
+      <p class="sub">提交照片，在线定制，48小时内出片</p>
+
+      <div class="tag-row">
+        <span class="tag">像本人</span>
+        <span class="tag">出片快</span>
+        <span class="tag">多风格可选</span>
+        <span class="tag">适合领证/官宣/婚礼预热</span>
+      </div>
+
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-block" onclick="scrollToId('form')">立即填写定制需求</button>
+        <button class="btn btn-ghost btn-block" onclick="scrollToId('pricing')">查看套餐报价</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 二、服务卖点区 ============ -->
+  <section id="features">
+    <div class="container">
+      <div class="eyebrow">WHY US</div>
+      <h2 class="section-title">为什么选择我们</h2>
+      <p class="section-sub">四个理由，让你放心把婚纱照交给我们</p>
+
+      <div class="selling-grid">
+        <div class="selling-card">
+          <div class="icon">👤</div>
+          <h3>保留真实人脸</h3>
+          <p>优先参考本人照片，尽量保留脸型、五官比例和自然气质。</p>
+        </div>
+        <div class="selling-card">
+          <div class="icon">👗</div>
+          <h3>多种婚纱风格</h3>
+          <p>韩系棚拍、极简白纱、森系外景、复古胶片、领证跟拍等均可定制。</p>
+        </div>
+        <div class="selling-card">
+          <div class="icon">💻</div>
+          <h3>不用线下拍摄</h3>
+          <p>只需提交照片和风格需求，在线即可完成全部制作流程。</p>
+        </div>
+        <div class="selling-card">
+          <div class="icon">💌</div>
+          <h3>适合多种用途</h3>
+          <p>朋友圈官宣、小红书头像、领证纪念、电子请柬配图都能用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三、案例展示区 ============ -->
+  <section id="cases">
+    <div class="container">
+      <div class="eyebrow">CASES</div>
+      <h2 class="section-title">案例效果展示</h2>
+      <p class="section-sub">左右滑动查看更多风格案例</p>
+    </div>
+
+    <div class="case-scroll">
+      <div class="case-card">
+        <div class="case-img g1">案例图占位</div>
+        <div class="case-body">
+          <h4>韩系极简棚拍</h4>
+          <p>适合朋友圈官宣、小红书封面</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-img g2">案例图占位</div>
+        <div class="case-body">
+          <h4>领证跟拍风</h4>
+          <p>适合领证纪念、日常分享</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-img g3">案例图占位</div>
+        <div class="case-body">
+          <h4>复古电影感</h4>
+          <p>适合个性化官宣、写真收藏</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-img g4">案例图占位</div>
+        <div class="case-body">
+          <h4>森系外景风</h4>
+          <p>适合婚礼预热、朋友圈九宫格</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-img g5">案例图占位</div>
+        <div class="case-body">
+          <h4>极简白纱风</h4>
+          <p>适合头像、封面、正式留念</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-img g6">案例图占位</div>
+        <div class="case-body">
+          <h4>复古胶片风</h4>
+          <p>适合怀旧质感、艺术写真</p>
+        </div>
+      </div>
+    </div>
+    <p class="case-hint">← 滑动查看更多案例 →</p>
+  </section>
+
+  <!-- ============ 四、套餐报价区 ============ -->
+  <section id="pricing">
+    <div class="container">
+      <div class="eyebrow">PRICING</div>
+      <h2 class="section-title">套餐报价</h2>
+      <p class="section-sub">根据需求选择合适的套餐，随时可升级</p>
+
+      <div class="pkg-grid">
+        <div class="pkg-card" data-pkg="体验款">
+          <div class="pkg-head">
+            <div class="pkg-name">体验款</div>
+            <div class="pkg-price">¥199</div>
+          </div>
+          <ul class="pkg-list">
+            <li>1套风格</li>
+            <li>2张高清成片</li>
+            <li>基础优化1次</li>
+            <li>适合先看效果</li>
+          </ul>
+          <button class="btn btn-ghost btn-block" onclick="choosePkg('体验款')">选择这个套餐</button>
+        </div>
+
+        <div class="pkg-card" data-pkg="标准款">
+          <div class="pkg-head">
+            <div class="pkg-name">标准款</div>
+            <div class="pkg-price">¥399</div>
+          </div>
+          <ul class="pkg-list">
+            <li>1套风格</li>
+            <li>6张高清成片</li>
+            <li>修改2次</li>
+            <li>适合朋友圈官宣</li>
+          </ul>
+          <button class="btn btn-ghost btn-block" onclick="choosePkg('标准款')">选择这个套餐</button>
+        </div>
+
+        <div class="pkg-card featured" data-pkg="高级定制款">
+          <div class="pkg-badge">推荐</div>
+          <div class="pkg-head">
+            <div class="pkg-name">高级定制款</div>
+            <div class="pkg-price">¥699</div>
+          </div>
+          <ul class="pkg-list">
+            <li>2套风格</li>
+            <li>12张高清成片</li>
+            <li>修改3次</li>
+            <li>可做九宫格风格建议</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="choosePkg('高级定制款')">选择这个套餐</button>
+        </div>
+
+        <div class="pkg-card" data-pkg="私人定制款">
+          <div class="pkg-head">
+            <div class="pkg-name">私人定制款</div>
+            <div class="pkg-price">¥999<small> 起</small></div>
+          </div>
+          <ul class="pkg-list">
+            <li>多套风格</li>
+            <li>一对一沟通</li>
+            <li>高级精修优化</li>
+            <li>适合婚礼前系统出图</li>
+          </ul>
+          <button class="btn btn-ghost btn-block" onclick="choosePkg('私人定制款')">选择这个套餐</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 五、制作流程区 ============ -->
+  <section id="process">
+    <div class="container">
+      <div class="eyebrow">PROCESS</div>
+      <h2 class="section-title">制作流程</h2>
+      <p class="section-sub">六个步骤，轻松完成定制</p>
+
+      <div class="timeline">
+        <div class="step" data-num="01">
+          <h4>选择套餐和风格</h4>
+          <p>根据用途和预算，挑选适合的套餐与婚纱风格。</p>
+        </div>
+        <div class="step" data-num="02">
+          <h4>提交人物照片</h4>
+          <p>上传正脸、侧脸、合照等参考照片。</p>
+        </div>
+        <div class="step" data-num="03">
+          <h4>沟通婚纱照需求</h4>
+          <p>确认风格、场景、妆发等细节偏好。</p>
+        </div>
+        <div class="step" data-num="04">
+          <h4>制作身份确认图</h4>
+          <p>锁定人脸特征，作为后续生成的基准参考。</p>
+        </div>
+        <div class="step" data-num="05">
+          <h4>生成婚纱照成片</h4>
+          <p>基于确认信息，生成初版婚纱照效果。</p>
+        </div>
+        <div class="step" data-num="06">
+          <h4>修改优化后交付</h4>
+          <p>根据反馈调整，交付最终高清成片。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 六、照片提交要求区 ============ -->
+  <section id="requirements">
+    <div class="container">
+      <div class="eyebrow">PHOTO GUIDE</div>
+      <h2 class="section-title">需要准备哪些照片？</h2>
+      <p class="section-sub">照片质量直接影响最终效果</p>
+
+      <div class="checklist-card">
+        <ul class="checklist">
+          <li><span class="dot">✓</span>正脸清晰照</li>
+          <li><span class="dot">✓</span>左右侧脸或半侧脸照片</li>
+          <li><span class="dot">✓</span>双人合照</li>
+          <li><span class="dot">✓</span>喜欢的婚纱照风格参考图</li>
+          <li><span class="dot">✓</span>妆容/发型/服装参考图（如有更好）</li>
+        </ul>
+        <div class="checklist-note">💡 照片越清晰、五官越完整，生成效果越稳定。建议在自然光下拍摄，避免过度美颜或遮挡。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 七、常见问题 FAQ ============ -->
+  <section id="faq">
+    <div class="container">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="section-title">常见问题</h2>
+      <p class="section-sub">点击问题查看解答</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>生成出来会像本人吗？</span>
+            <span class="arrow">＋</span>
+          </div>
+          <div class="faq-a">会尽量以本人照片为身份参考，但 AI 生成不能保证100%完全一致，清晰照片越多，效果越稳定。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>多久可以交付？</span>
+            <span class="arrow">＋</span>
+          </div>
+          <div class="faq-a">普通订单一般24-48小时内交付，具体时间根据订单数量和修改次数会有所浮动。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>不满意可以修改吗？</span>
+            <span class="arrow">＋</span>
+          </div>
+          <div class="faq-a">不同套餐包含不同的修改次数，会根据脸型、服装、背景、构图等方向进行针对性优化。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>可以指定婚纱风格吗？</span>
+            <span class="arrow">＋</span>
+          </div>
+          <div class="faq-a">可以，支持韩系、极简、森系、复古、领证跟拍、电影感等多种风格，也可以提供参考图。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>需要线下拍摄吗？</span>
+            <span class="arrow">＋</span>
+          </div>
+          <div class="faq-a">不需要，只需要在线提交照片和需求，即可完成全部制作流程。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 八、下单意向表单区 ============ -->
+  <section id="form">
+    <div class="container">
+      <div class="eyebrow">ORDER</div>
+      <h2 class="section-title">填写你的定制需求</h2>
+      <p class="section-sub">填写后，我会尽快通过微信联系你确认细节</p>
+
+      <div class="form-card">
+        <div class="field">
+          <label>昵称<span class="req">*</span></label>
+          <input type="text" id="f-name" placeholder="怎么称呼你">
+        </div>
+
+        <div class="field">
+          <label>微信号/联系方式<span class="req">*</span></label>
+          <input type="tel" id="f-contact" placeholder="方便联系你的微信号或手机号">
+        </div>
+
+        <div class="field">
+          <label>定制类型</label>
+          <div class="choice-group" id="group-type">
+            <div class="choice-pill" data-value="单人">单人</div>
+            <div class="choice-pill" data-value="双人">双人</div>
+            <div class="choice-pill" data-value="情侣">情侣</div>
+            <div class="choice-pill" data-value="领证照">领证照</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>意向套餐</label>
+          <div class="choice-group" id="group-pkg">
+            <div class="choice-pill" data-value="体验款">体验款</div>
+            <div class="choice-pill" data-value="标准款">标准款</div>
+            <div class="choice-pill" data-value="高级定制款">高级定制款</div>
+            <div class="choice-pill" data-value="私人定制款">私人定制款</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>喜欢的风格</label>
+          <div class="choice-group" id="group-style">
+            <div class="choice-pill" data-value="韩系棚拍">韩系棚拍</div>
+            <div class="choice-pill" data-value="极简白纱">极简白纱</div>
+            <div class="choice-pill" data-value="森系外景">森系外景</div>
+            <div class="choice-pill" data-value="领证跟拍">领证跟拍</div>
+            <div class="choice-pill" data-value="复古电影感">复古电影感</div>
+            <div class="choice-pill" data-value="其他">其他</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>是否加急</label>
+          <div class="choice-group" id="group-urgent">
+            <div class="choice-pill" data-value="不加急">不加急</div>
+            <div class="choice-pill" data-value="需要加急">需要加急</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>备注需求</label>
+          <textarea id="f-note" placeholder="可以写下拍摄用途、参考风格链接、特殊要求等"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-block" onclick="submitOrder()">提交定制需求</button>
+        <p class="form-note">提交即代表同意用于本次定制沟通，我们会妥善保管你的信息。</p>
+      </div>
+
+      <!-- 订单摘要（提交后显示） -->
+      <div class="summary-card" id="summary">
+        <h4>✨ 已收到你的定制需求</h4>
+        <div class="summary-row"><span class="k">昵称</span><span class="v" id="s-name"></span></div>
+        <div class="summary-row"><span class="k">联系方式</span><span class="v" id="s-contact"></span></div>
+        <div class="summary-row"><span class="k">定制类型</span><span class="v" id="s-type"></span></div>
+        <div class="summary-row"><span class="k">意向套餐</span><span class="v" id="s-pkg"></span></div>
+        <div class="summary-row"><span class="k">喜欢的风格</span><span class="v" id="s-style"></span></div>
+        <div class="summary-row"><span class="k">是否加急</span><span class="v" id="s-urgent"></span></div>
+        <div class="summary-row"><span class="k">备注</span><span class="v" id="s-note"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 九、底部转化区 ============ -->
+  <div class="cta-footer">
+    <div class="container">
+      <h3>想先看看你们适合哪种婚纱照风格？</h3>
+      <p>填写需求后，我会根据你们的照片和用途推荐更适合的风格。</p>
+      <button class="btn btn-primary" onclick="scrollToId('form')">马上填写需求</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">© 云梦影像 · AI婚纱照定制服务</div>
+
+  <!-- 提示 Toast -->
+  <div class="toast" id="toast"><span class="check">✓</span><span id="toast-text">提交成功</span></div>
+
+<script>
+  /* ============ 平滑滚动 ============ */
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+
+  /* ============ FAQ 展开收起 ============ */
+  function toggleFaq(headerEl){
+    const item = headerEl.parentElement;
+    const wasOpen = item.classList.contains('open');
+    // 如需支持多个同时展开，去掉下面这段关闭其他项的逻辑即可
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      if(el !== item) el.classList.remove('open');
+    });
+    item.classList.toggle('open', !wasOpen);
+  }
+
+  /* ============ 选项 pill 单选逻辑 ============ */
+  function setupChoiceGroup(groupId){
+    const group = document.getElementById(groupId);
+    if(!group) return;
+    group.querySelectorAll('.choice-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        group.querySelectorAll('.choice-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+  }
+  ['group-type','group-pkg','group-style','group-urgent'].forEach(setupChoiceGroup);
+
+  /* 根据 value 选中某个 pill（供套餐按钮联动使用） */
+  function selectPillValue(groupId, value){
+    const group = document.getElementById(groupId);
+    if(!group) return;
+    group.querySelectorAll('.choice-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.value === value);
+    });
+  }
+
+  /* ============ 套餐卡片按钮：滚动到表单并预填套餐 ============ */
+  function choosePkg(pkgName){
+    selectPillValue('group-pkg', pkgName);
+    scrollToId('form');
+    // 轻微延迟后给表单卡片一个提示反馈
+    setTimeout(() => {
+      const card = document.querySelector('.form-card');
+      if(card){
+        card.style.boxShadow = '0 0 0 3px rgba(179,40,61,0.25), var(--shadow-soft)';
+        setTimeout(() => { card.style.boxShadow = 'var(--shadow-soft)'; }, 700);
+      }
+    }, 400);
+  }
+
+  /* ============ Toast 提示 ============ */
+  function showToast(text){
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-text').textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  /* ============ 获取当前选中的 pill 值 ============ */
+  function getActivePillValue(groupId){
+    const group = document.getElementById(groupId);
+    if(!group) return '';
+    const active = group.querySelector('.choice-pill.active');
+    return active ? active.dataset.value : '';
+  }
+
+  /* ============ 提交订单主逻辑 ============ */
+  function submitOrder(){
+    const name = document.getElementById('f-name').value.trim();
+    const contact = document.getElementById('f-contact').value.trim();
+
+    // 1. 校验昵称和联系方式不能为空
+    if(!name){
+      showToast('请填写昵称哦～');
+      document.getElementById('f-name').focus();
+      return;
+    }
+    if(!contact){
+      showToast('请填写微信号或联系方式～');
+      document.getElementById('f-contact').focus();
+      return;
+    }
+
+    const order = {
+      name: name,
+      contact: contact,
+      type: getActivePillValue('group-type') || '未选择',
+      pkg: getActivePillValue('group-pkg') || '未选择',
+      style: getActivePillValue('group-style') || '未选择',
+      urgent: getActivePillValue('group-urgent') || '不加急',
+      note: document.getElementById('f-note').value.trim() || '无',
+      submittedAt: new Date().toLocaleString('zh-CN')
+    };
+
+    // 2. 弹出提交成功提示
+    showToast('提交成功，我们会尽快联系你 💌');
+
+    // 3. 在页面下方显示订单信息摘要
+    document.getElementById('s-name').textContent = order.name;
+    document.getElementById('s-contact').textContent = order.contact;
+    document.getElementById('s-type').textContent = order.type;
+    document.getElementById('s-pkg').textContent = order.pkg;
+    document.getElementById('s-style').textContent = order.style;
+    document.getElementById('s-urgent').textContent = order.urgent;
+    document.getElementById('s-note').textContent = order.note;
+    const summaryCard = document.getElementById('summary');
+    summaryCard.classList.add('show');
+    setTimeout(() => summaryCard.scrollIntoView({behavior:'smooth', block:'center'}), 300);
+
+    // 4. 保存到 localStorage，刷新后仍可查看最近一次提交
+    try{
+      localStorage.setItem('lastWeddingOrder', JSON.stringify(order));
+    }catch(e){
+      console.warn('localStorage 保存失败：', e);
+    }
+
+    /*
+      ============ 后端接入预留说明 ============
+      当前 submitOrder() 仅做了前端校验 + localStorage 本地保存，
+      未来如果需要真正收集客户提交的数据，可以在这里发起网络请求，例如：
+
+      1) 飞书多维表格 / 腾讯文档表单：
+         通常提供一个 Webhook 或表单提交 API 地址，
+         可以用 fetch 把 order 对象 POST 过去，例如：
+         fetch('你的飞书多维表格Webhook地址', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify(order)
+         });
+
+      2) Notion：
+         可以通过 Notion API 的 pages.create 接口，把 order 中的字段
+         写入到一个 Notion 数据库中，需要注意 Notion API 需要在自己
+         的后端中转（因为需要 Secret Token，不能直接暴露在前端）。
+
+      3) Supabase：
+         可以用 Supabase 提供的 JS SDK，例如：
+         const { data, error } = await supabase.from('orders').insert([order]);
+         需要先在 Supabase 项目里创建好对应的表结构。
+
+      4) 自己的后端接口：
+         如果有自己的服务器，可以直接：
+         fetch('https://your-domain.com/api/orders', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify(order)
+         });
+
+      无论接入哪一种方式，建议：
+      - 在请求失败时给用户一个友好的提示（比如“提交遇到问题，请直接联系我们的微信”）；
+      - 在提交成功后，仍然保留本地 localStorage 备份，方便排查数据丢失问题；
+      - 涉及客户联系方式等隐私信息时，注意做好基本的存储与传输安全。
+    */
+  }
+
+  /* ============ 页面加载时，如有历史提交记录则回显摘要 ============ */
+  window.addEventListener('DOMContentLoaded', () => {
+    try{
+      const saved = localStorage.getItem('lastWeddingOrder');
+      if(saved){
+        const order = JSON.parse(saved);
+        document.getElementById('s-name').textContent = order.name || '';
+        document.getElementById('s-contact').textContent = order.contact || '';
+        document.getElementById('s-type').textContent = order.type || '';
+        document.getElementById('s-pkg').textContent = order.pkg || '';
+        document.getElementById('s-style').textContent = order.style || '';
+        document.getElementById('s-urgent').textContent = order.urgent || '';
+        document.getElementById('s-note').textContent = order.note || '';
+        document.getElementById('summary').classList.add('show');
+      }
+    }catch(e){
+      console.warn('读取本地历史订单失败：', e);
+    }
+  });
+</script>
+
+</body>
+</html>
